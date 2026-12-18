@@ -1,10 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
-import { 
-  Clock, Copy, Check, Sparkles, Calendar, CalendarClock, 
-  HelpCircle, ArrowRight, Play, Sliders, CheckCircle2, RefreshCw
+import {
+  Clock, Copy, Check, Play, Sliders
 } from "lucide-react";
 
 interface CronPreset {
@@ -22,7 +20,7 @@ const CRON_PRESETS: CronPreset[] = [
   { name: "Daily at 09:00 AM", expression: "0 9 * * *", description: "Morning daily digests and notifications." },
   { name: "Weekdays at 5:00 PM (17:00)", expression: "0 17 * * 1-5", description: "End of business day summary reports." },
   { name: "Weekly on Sunday midnight", expression: "0 0 * * 0", description: "Weekly backups and batch migrations." },
-  { name: "Twice a month (1st & 15th)", expression: "0 0 1,15 * *", description: "Bi-weekly payroll and billing runs." },
+  { name: "Twice a month (1st & 15th)", expression: "0 0 1,15 * *", description: "Run on the 1st and 15th of each month." },
   { name: "Monthly on the 1st at 00:00", expression: "0 0 1 * *", description: "First day of each month." },
 ];
 
@@ -188,13 +186,6 @@ export default function CronBuilderPage() {
       {/* Top Header */}
       <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-            <Link href="/" className="hover:underline text-slate-500">utils</Link>
-            <span className="text-slate-600">/</span>
-            <span>tools</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-amber-300">cron</span>
-          </div>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
               <Clock className="w-6 h-6" />
@@ -204,17 +195,12 @@ export default function CronBuilderPage() {
                 Cron Schedule Builder
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Plain-English translation of crontab syntax, interactive builder, and projected execution times.
+                Build a five-field cron expression, read its meaning, and see upcoming run times in local time.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Status Pill */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs self-start sm:self-auto">
-          <CalendarClock className="w-3.5 h-3.5 text-amber-400" />
-          <span className="text-slate-300 font-mono">POSIX Standard</span>
-        </div>
       </div>
 
       {/* Main Grid */}
@@ -222,10 +208,9 @@ export default function CronBuilderPage() {
         {/* Left Column: Expression & Interactive Builder (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Main Input Banner */}
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold tracking-wider uppercase text-slate-300 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <label className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                 Cron Expression (5 Fields)
               </label>
               <button
@@ -250,8 +235,8 @@ export default function CronBuilderPage() {
 
             {/* Plain English Translation Card */}
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80 mb-1">
-                Human Readable Translation
+              <div className="text-xs text-amber-300 mb-1">
+                Schedule
               </div>
               <p className="text-sm sm:text-base font-medium leading-relaxed">
                 “{explanation}”
@@ -265,18 +250,18 @@ export default function CronBuilderPage() {
           </div>
 
           {/* Interactive Field-by-Field Visual Builder */}
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-cyan-400" />
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-200">
-                Interactive Schedule Selector
+              <h2 className="text-sm font-semibold text-slate-200">
+                Schedule fields
               </h2>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               {/* Field 1: Minute */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] font-mono uppercase text-slate-500 block">1. Minute (0-59)</span>
+                <span className="text-[10px] text-slate-400 block">Minute (0–59)</span>
                 <input
                   type="text"
                   value={fields.minute}
@@ -298,7 +283,7 @@ export default function CronBuilderPage() {
 
               {/* Field 2: Hour */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] font-mono uppercase text-slate-500 block">2. Hour (0-23)</span>
+                <span className="text-[10px] text-slate-400 block">Hour (0–23)</span>
                 <input
                   type="text"
                   value={fields.hour}
@@ -320,7 +305,7 @@ export default function CronBuilderPage() {
 
               {/* Field 3: Day of Month */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] font-mono uppercase text-slate-500 block">3. Day (1-31)</span>
+                <span className="text-[10px] text-slate-400 block">Day of month (1–31)</span>
                 <input
                   type="text"
                   value={fields.dom}
@@ -342,7 +327,7 @@ export default function CronBuilderPage() {
 
               {/* Field 4: Month */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] font-mono uppercase text-slate-500 block">4. Month (1-12)</span>
+                <span className="text-[10px] text-slate-400 block">Month (1–12)</span>
                 <input
                   type="text"
                   value={fields.month}
@@ -364,7 +349,7 @@ export default function CronBuilderPage() {
 
               {/* Field 5: Day of Week */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 col-span-2 sm:col-span-1">
-                <span className="text-[10px] font-mono uppercase text-slate-500 block">5. Weekday (0-6)</span>
+                <span className="text-[10px] text-slate-400 block">Day of week (0–6)</span>
                 <input
                   type="text"
                   value={fields.dow}
@@ -387,11 +372,11 @@ export default function CronBuilderPage() {
           </div>
 
           {/* Next Projected Execution Dates */}
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-3">
+          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+              <span className="text-xs font-semibold text-slate-200 flex items-center gap-2">
                 <Play className="w-3.5 h-3.5 text-emerald-400" />
-                Upcoming Execution Timestamps
+                Upcoming run times
               </span>
               <span className="text-[11px] font-mono text-slate-500">
                 Calculated from current local time
@@ -432,15 +417,15 @@ export default function CronBuilderPage() {
 
         {/* Right Column: Presets Library (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-amber-400" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider">
-                Common Schedule Presets
+              <h2 className="text-sm font-bold text-white">
+                Example schedules
               </h2>
             </div>
             <p className="text-xs text-slate-400">
-              1-click load production schedules for cron jobs, background runners, and CI/CD pipelines.
+              Select an example to load it into the builder.
             </p>
 
             <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">

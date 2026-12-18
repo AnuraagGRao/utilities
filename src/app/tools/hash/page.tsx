@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
-import Link from "next/link";
-import { 
-  Hash, Copy, Check, ShieldCheck, Lock, Key, RefreshCw, 
-  Upload, FileText, ArrowRightLeft, Sparkles, Layers, Sliders
+import { useState, useEffect, useCallback } from "react";
+import {
+  Hash, Copy, Check, Key, RefreshCw, Upload, FileText,
+  ArrowRightLeft
 } from "lucide-react";
 
 // Pure JS MD5 implementation (RFC 1321) for client-side legacy hashing
@@ -329,13 +328,6 @@ export default function HashStudioPage() {
       {/* Top Header */}
       <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-            <Link href="/" className="hover:underline text-slate-500">utils</Link>
-            <span className="text-slate-600">/</span>
-            <span>tools</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-teal-300">hash</span>
-          </div>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400">
               <Hash className="w-6 h-6" />
@@ -345,17 +337,12 @@ export default function HashStudioPage() {
                 Base64 &amp; Hash Studio
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                100% Client-Side WebCrypto. Zero-server transmission for hashes, Base64, HMAC, and UUIDs.
+                Generate hashes and HMACs, encode or decode Base64, and create UUIDs. Input and keys are processed in this browser.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Client-Side Privacy Pill */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 self-start sm:self-auto">
-          <ShieldCheck className="w-4 h-4" />
-          <span className="font-medium">Web Crypto API · Sandboxed</span>
-        </div>
       </div>
 
       {/* Tabs */}
@@ -364,7 +351,7 @@ export default function HashStudioPage() {
           onClick={() => setActiveTab("hash")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all shrink-0 ${
             activeTab === "hash"
-              ? "bg-teal-500/15 text-teal-300 border border-teal-500/30 shadow-sm"
+              ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
               : "text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -375,7 +362,7 @@ export default function HashStudioPage() {
           onClick={() => setActiveTab("base64")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all shrink-0 ${
             activeTab === "base64"
-              ? "bg-teal-500/15 text-teal-300 border border-teal-500/30 shadow-sm"
+              ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
               : "text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -386,7 +373,7 @@ export default function HashStudioPage() {
           onClick={() => setActiveTab("hmac")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all shrink-0 ${
             activeTab === "hmac"
-              ? "bg-teal-500/15 text-teal-300 border border-teal-500/30 shadow-sm"
+              ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
               : "text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -397,11 +384,11 @@ export default function HashStudioPage() {
           onClick={() => setActiveTab("uuid")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all shrink-0 ${
             activeTab === "uuid"
-              ? "bg-teal-500/15 text-teal-300 border border-teal-500/30 shadow-sm"
+              ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
               : "text-slate-400 hover:text-slate-200"
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Key className="w-3.5 h-3.5" />
           <span>UUID v4 Generator</span>
         </button>
       </div>
@@ -409,11 +396,11 @@ export default function HashStudioPage() {
       {/* Main Content Area */}
       <div className="w-full mt-6 space-y-6">
         {activeTab !== "uuid" && (
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-3">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold tracking-wider uppercase text-slate-300 flex items-center gap-2">
+              <label className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-teal-400" />
-                Raw Input Text / Payload
+                Input text
               </label>
               <div className="flex items-center gap-3 text-xs">
                 <label className="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">
@@ -427,7 +414,7 @@ export default function HashStudioPage() {
                     isUppercase ? "bg-teal-500/20 text-teal-300 border border-teal-500/30" : "bg-slate-800 text-slate-400"
                   }`}
                 >
-                  UPPERCASE
+                  Uppercase output
                 </button>
               </div>
             </div>
@@ -452,7 +439,7 @@ export default function HashStudioPage() {
               return (
                 <div
                   key={algo}
-                  className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-md space-y-2"
+                  className="p-4 rounded-xl bg-slate-900 border border-slate-800 glass-panel space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -484,10 +471,10 @@ export default function HashStudioPage() {
         {activeTab === "base64" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Encode */}
-            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-3">
+            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-teal-300 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-slate-300">
                     Base64 Encoded
                   </span>
                   <label className="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer ml-3">
@@ -518,9 +505,9 @@ export default function HashStudioPage() {
             </div>
 
             {/* Decode */}
-            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-3">
+            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-teal-300 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-300">
                   Base64 Decoded (as UTF-8)
                 </span>
                 <button
@@ -545,10 +532,10 @@ export default function HashStudioPage() {
 
         {/* Tab 3: HMAC */}
         {activeTab === "hmac" && (
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-5">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="sm:col-span-2 space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                   <Key className="w-3.5 h-3.5 text-teal-400" />
                   Secret Key
                 </label>
@@ -562,7 +549,7 @@ export default function HashStudioPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-semibold text-slate-300">
                   Hash Algorithm
                 </label>
                 <select
@@ -615,7 +602,7 @@ export default function HashStudioPage() {
 
         {/* Tab 4: UUID Generator */}
         {activeTab === "uuid" && (
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-6">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-6">
             {/* Controls */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div className="flex items-center gap-4 flex-wrap">

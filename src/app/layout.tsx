@@ -19,12 +19,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://utils.anuraaggrao.com"),
-  title: "utils.anuraaggrao.com | High-Performance Developer & Recon Toolkit",
-  description: "A fast, zero-server privacy collection of developer utilities: JSON Studio, Screen Ruler, Subdomain Scout, Regex Playground, WebCrypto Studio, and more.",
+  title: "Developer Utilities",
+  description: "Tools for JSON, regular expressions, hashes, timestamps, text comparison, and more. Subdomain and deal lookups use server-provided data.",
   keywords: ["developer tools", "JSON viewer", "screen ruler", "subdomains", "deals", "utilities", "anuraaggrao"],
   openGraph: {
-    title: "utils.anuraaggrao.com | High-Performance Developer Recon Suite",
-    description: "15 client-side developer tools. Zero server payload leaks, in-browser Web Crypto API, and 3D cyber matrix with resident guide Koji.",
+    title: "Developer Utilities",
+    description: "Tools for JSON, regular expressions, hashes, timestamps, text comparison, and more. Subdomain and deal lookups use server-provided data.",
     url: "https://utils.anuraaggrao.com",
     siteName: "Developer Utilities · Anuraag G Rao",
     images: [
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "utils.anuraaggrao.com | Developer Recon Suite",
-    description: "15 client-side developer tools. Zero server payload leaks, in-browser Web Crypto API, and 3D cyber matrix with resident guide Koji.",
+    title: "Developer Utilities",
+    description: "Tools for JSON, regular expressions, hashes, timestamps, text comparison, and more. Subdomain and deal lookups use server-provided data.",
     images: ["/og-image.jpg"],
   },
 };
@@ -57,7 +57,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#090d16] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-x-hidden">
-        {/* Client-side 3D CyberStage & Koji Companion Guide */}
+        {/* Persistent tool tips */}
         <ClientStage />
 
         <AuthProvider>

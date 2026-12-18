@@ -1,11 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
-import { 
-  Binary, Copy, Check, Sparkles, AlertCircle, Clock, BookOpen, 
-  HelpCircle, ArrowRight, Zap, RefreshCw, FileText, ChevronRight,
-  ShieldCheck, Layers
+import {
+  Binary, Copy, Check, AlertCircle, BookOpen, FileText, Layers
 } from "lucide-react";
 
 interface RegexPreset {
@@ -116,13 +113,12 @@ export default function RegexPlaygroundPage() {
     }
   };
 
-  // Safe Regex execution with runtime benchmark
-  const { matches, replacedText, error, execTimeMs } = useMemo(() => {
+  // Run the current pattern against the test text.
+  const { matches, replacedText, error } = useMemo(() => {
     if (!pattern) {
-      return { matches: [], replacedText: testText, error: null, execTimeMs: 0 };
+      return { matches: [], replacedText: testText, error: null };
     }
 
-    const t0 = performance.now();
     try {
       const rx = new RegExp(pattern, flags);
       const results: MatchItem[] = [];
@@ -157,20 +153,16 @@ export default function RegexPlaygroundPage() {
       }
 
       const replaced = testText.replace(new RegExp(pattern, flags), replacement);
-      const t1 = performance.now();
-
       return {
         matches: results,
         replacedText: replaced,
         error: null,
-        execTimeMs: Number((t1 - t0).toFixed(2)),
       };
     } catch (err: unknown) {
       return {
         matches: [],
         replacedText: testText,
         error: (err as Error).message,
-        execTimeMs: 0,
       };
     }
   }, [pattern, flags, testText, replacement]);
@@ -243,13 +235,6 @@ export default function RegexPlaygroundPage() {
       {/* Top Header */}
       <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-            <Link href="/" className="hover:underline text-slate-500">utils</Link>
-            <span className="text-slate-600">/</span>
-            <span>tools</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-cyan-300">regex</span>
-          </div>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
               <Binary className="w-6 h-6" />
@@ -259,25 +244,12 @@ export default function RegexPlaygroundPage() {
                 Regex Playground
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Real-time pattern debugging, live group highlighting, and plain-English token breakdown.
+                Test a pattern against text and inspect matches, capture groups, and replacements. Pattern execution stays in this browser.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Live Privacy & Benchmark Pill */}
-        <div className="flex items-center gap-3 self-start sm:self-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-            <Clock className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="font-mono text-slate-300">{execTimeMs}ms</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-emerald-400 font-medium">{matches.length} matches</span>
-          </div>
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Client-Side</span>
-          </div>
-        </div>
       </div>
 
       {/* Main Grid Layout */}
@@ -285,10 +257,9 @@ export default function RegexPlaygroundPage() {
         {/* Left Column: Pattern, Flags & Test String (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Pattern Input Card */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold tracking-wider uppercase text-slate-300 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <label className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                 Regular Expression
               </label>
               <div className="flex items-center gap-1">
@@ -301,7 +272,7 @@ export default function RegexPlaygroundPage() {
                       title={`${f.label}: ${f.desc}`}
                       className={`px-2 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
                         isActive
-                          ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
+                          ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
                           : "bg-slate-800/60 text-slate-500 hover:text-slate-300 border border-transparent"
                       }`}
                     >
@@ -336,11 +307,11 @@ export default function RegexPlaygroundPage() {
           </div>
 
           {/* Test String & Live Visualizer */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold tracking-wider uppercase text-slate-300 flex items-center gap-2">
+              <label className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-emerald-400" />
-                Test Corpus & Live Matches
+                Test text
               </label>
               <div className="flex items-center gap-2 text-xs">
                 <button
@@ -364,8 +335,8 @@ export default function RegexPlaygroundPage() {
 
             {/* Visual Highlight Output View */}
             <div className="space-y-2">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                Visual Highlight Canvas
+              <div className="text-[11px] text-slate-400">
+                Matches in text
               </div>
               <div className="w-full p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-300 font-mono text-xs whitespace-pre-wrap break-all leading-relaxed max-h-60 overflow-y-auto">
                 {highlightedMarkup}
@@ -374,7 +345,7 @@ export default function RegexPlaygroundPage() {
           </div>
 
           {/* Tabbed View: Matches vs Replace */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <button
@@ -385,7 +356,7 @@ export default function RegexPlaygroundPage() {
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
-                  Captured Matches ({matches.length})
+                  Matches ({matches.length})
                 </button>
                 <button
                   onClick={() => setActiveTab("replace")}
@@ -395,7 +366,7 @@ export default function RegexPlaygroundPage() {
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
-                  Substitution & Replace
+                  Replace text
                 </button>
               </div>
 
@@ -441,7 +412,7 @@ export default function RegexPlaygroundPage() {
                           {m.groups.map((grp, gIdx) => (
                             <span
                               key={gIdx}
-                              className="px-2 py-0.5 rounded-md bg-violet-500/15 border border-violet-500/25 text-violet-300 font-mono text-[11px]"
+                              className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-200 font-mono text-[11px]"
                               title={`Group $${gIdx + 1}`}
                             >
                               ${gIdx + 1}: {grp ?? "undefined"}
@@ -496,15 +467,15 @@ export default function RegexPlaygroundPage() {
         {/* Right Column: Presets Library & Cheat Sheet (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
           {/* Presets Library */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-cyan-400" />
               <h2 className="text-sm font-bold text-white uppercase tracking-wider">
-                Common Pattern Presets
+                Example patterns
               </h2>
             </div>
             <p className="text-xs text-slate-400">
-              1-click load production-vetted patterns directly into the tester.
+              Choose an example to load its pattern and sample text.
             </p>
 
             <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
@@ -531,11 +502,11 @@ export default function RegexPlaygroundPage() {
           </div>
 
           {/* Quick Syntax Cheat Sheet */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-3">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-3">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-violet-400" />
+              <Layers className="w-4 h-4 text-cyan-400" />
               <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
-                Syntax Quick Reference
+                Pattern reference
               </h3>
             </div>
 

@@ -4,18 +4,17 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
-  Command, Search, Sparkles, Terminal, ExternalLink, Globe, 
-  LogIn, LogOut, Flame, ChevronDown 
+  Command, Search, Terminal, ExternalLink, Globe, LogIn, LogOut
 } from "lucide-react";
 import { CommandPalette } from "../CommandPalette";
 import { useAuth } from "@/context/AuthContext";
-import { useTopTools } from "@/hooks/useTopTools";
+import { TOOLS } from "@/lib/tools";
 
 export function Navbar() {
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const pathname = usePathname();
   const { user, loading, login, logout } = useAuth();
-  const topTools = useTopTools(4);
+  const topTools = TOOLS.slice(0, 4);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -32,15 +31,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-slate-950/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <Link href="/" className="flex items-center gap-2 group shrink-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-violet-500 p-[1px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all">
-                <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-                  <Terminal className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
-                </div>
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-900 border border-cyan-500/40 flex items-center justify-center">
+                <Terminal className="w-4 h-4 text-cyan-400" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
@@ -51,8 +48,8 @@ export function Navbar() {
                     .anuraaggrao.com
                   </span>
                 </div>
-                <span className="text-[9px] sm:text-[10px] text-cyan-400/90 font-medium tracking-wider uppercase hidden sm:inline">
-                  Developer Toolkit
+                <span className="text-[10px] text-slate-500 hidden sm:inline">
+                  Developer tools
                 </span>
               </div>
             </Link>
@@ -64,14 +61,14 @@ export function Navbar() {
                 href="/"
                 className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 ${
                   isHubActive
-                    ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm shadow-cyan-500/10"
+                    ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
                     : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"
                 }`}
               >
                 Hub
               </Link>
 
-              {/* Dynamic Most Used Tools */}
+              {/* Quick links */}
               {topTools.map((tool, idx) => {
                 const isActive = pathname === tool.path;
                 
@@ -89,19 +86,13 @@ export function Navbar() {
                   <Link
                     key={tool.id}
                     href={tool.path}
-                    title={`${tool.name} · ${tool.visits} visits`}
                     className={`${visibilityClass} items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 ${
                       isActive
-                        ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm shadow-cyan-500/10"
+                        ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
                         : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"
                     }`}
                   >
                     <span className="truncate max-w-[90px] sm:max-w-none">{tool.name}</span>
-                    {idx === 0 && (
-                      <span title="Most Used">
-                        <Flame className="w-3 h-3 text-amber-400 shrink-0" />
-                      </span>
-                    )}
                   </Link>
                 );
               })}
@@ -112,7 +103,7 @@ export function Navbar() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => setIsPaletteOpen(true)}
-              className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/60 hover:border-cyan-500/40 text-xs text-slate-400 hover:text-slate-200 transition-all shadow-inner"
+              className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/40 text-xs text-slate-400 hover:text-slate-200 transition-colors"
             >
               <Search className="w-3.5 h-3.5 text-cyan-400" />
               <span className="hidden md:inline">Search...</span>
@@ -152,7 +143,7 @@ export function Navbar() {
               ) : (
                 <button
                   onClick={login}
-                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-violet-500/20 hover:from-cyan-500/30 hover:to-violet-500/30 border border-cyan-500/30 text-xs font-medium text-cyan-300 hover:text-white transition-all shadow-sm"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500 text-xs font-medium text-slate-950 hover:bg-cyan-400 transition-colors"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span className="hidden xs:inline">Sign In</span>

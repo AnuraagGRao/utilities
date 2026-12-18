@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect, MouseEvent } from "react";
+import { useState, useRef, MouseEvent } from "react";
 import { 
   Ruler, Upload, Crosshair, ZoomIn, ZoomOut, RotateCcw, 
-  Copy, Check, Sparkles, Layers, Sliders, Maximize2, Move
+  Copy, Check
 } from "lucide-react";
 
 interface MeasurementBox {
@@ -155,17 +155,12 @@ export default function RulerToolPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono mb-1">
-            <span>UTILITIES</span>
-            <span>/</span>
-            <span>DESIGN & UX</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
             <Ruler className="w-7 h-7 text-cyan-400" />
             Screen Ruler & Caliper
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Pixel-accurate caliper canvas. Measure layout elements, component spacing, aspect ratios, and angles.
+            Measure dimensions, spacing, aspect ratios, and angles in an image.
           </p>
         </div>
 
@@ -175,7 +170,6 @@ export default function RulerToolPage() {
             onClick={handleLoadSampleMockup}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition-all"
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             Load Sample UI
           </button>
           <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 cursor-pointer transition-all">
@@ -321,14 +315,14 @@ export default function RulerToolPage() {
             <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-4">
               <Crosshair className="w-7 h-7 text-cyan-400" />
             </div>
-            <h3 className="text-base font-semibold text-slate-200">No Image or Wireframe Loaded</h3>
+            <h3 className="text-base font-semibold text-slate-200">No image loaded</h3>
             <p className="text-xs text-slate-400 mt-1 mb-5">
-              Upload any UI screenshot or load our interactive sample wireframe to measure element dimensions, padding, and alignments with pixel precision.
+              Upload an image or load the sample to measure dimensions and alignment.
             </p>
             <div className="flex items-center gap-3">
               <button
                 onClick={handleLoadSampleMockup}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/25 transition-all"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors"
               >
                 Load Sample Mockup
               </button>
@@ -345,7 +339,7 @@ export default function RulerToolPage() {
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             style={{ transform: `scale(${zoom})`, transformOrigin: "center center" }}
-            className="relative border border-slate-700/80 shadow-2xl rounded-lg overflow-hidden bg-slate-900"
+            className="relative border border-slate-700/80 rounded-lg overflow-hidden bg-slate-900"
           >
             {/* Target Image / Canvas */}
             <img
@@ -384,7 +378,7 @@ export default function RulerToolPage() {
                 }}
               >
                 {/* Dimensions Tag */}
-                <div className="absolute -top-6 left-0 px-1.5 py-0.5 rounded bg-cyan-500 text-slate-950 text-[10px] font-bold font-mono shadow-md whitespace-nowrap">
+                <div className="absolute -top-6 left-0 px-1.5 py-0.5 rounded bg-cyan-500 text-slate-950 text-[10px] font-bold font-mono whitespace-nowrap">
                   {width} × {height} px
                 </div>
 

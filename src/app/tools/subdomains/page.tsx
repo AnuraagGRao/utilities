@@ -85,17 +85,12 @@ export default function SubdomainScoutPage() {
     <div className="flex-1 flex flex-col p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full gap-6">
       {/* Title & Description */}
       <div>
-        <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono mb-1">
-          <span>UTILITIES</span>
-          <span>/</span>
-          <span>WEB & RECON</span>
-        </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
           <Globe className="w-7 h-7 text-cyan-400" />
-          Subdomain Scout
+          Subdomain Lookup
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Passive infrastructure reconnaissance. Scour Certificate Transparency logs and DNS records to map public attack surfaces.
+          Find subdomains listed in public certificate transparency and DNS sources.
         </p>
       </div>
 
@@ -114,7 +109,7 @@ export default function SubdomainScoutPage() {
               type="text"
               value={domainInput}
               onChange={(e) => setDomainInput(e.target.value)}
-              placeholder="Enter target domain or URL (e.g. github.com, anuraaggrao.com)..."
+              placeholder="Enter a domain (for example, github.com)..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 transition-all font-mono"
             />
           </div>
@@ -122,7 +117,7 @@ export default function SubdomainScoutPage() {
           <button
             type="submit"
             disabled={loading || !domainInput.trim()}
-            className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20 disabled:opacity-50 transition-all shrink-0"
+            className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 disabled:opacity-50 transition-colors shrink-0"
           >
             {loading ? (
               <>

@@ -1,7 +1,7 @@
 export type ToolCategory = 
   | "Developer" 
   | "Design & UX" 
-  | "Web & Recon" 
+  | "Web & Security"
   | "Shopping & Deals" 
   | "Text & Data"
   | "Security & Crypto";
@@ -14,9 +14,6 @@ export interface ToolItem {
   category: ToolCategory;
   iconName: string;
   tags: string[];
-  isNew?: boolean;
-  isPopular?: boolean;
-  badge?: string;
 }
 
 export interface DealItem {

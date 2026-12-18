@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import Link from "next/link";
 import { 
   History, Copy, Check, Clock, Play, Pause, Calendar, 
-  Code, ArrowRightLeft, Sparkles, Layers, RefreshCw
+  Code, ArrowRightLeft, RefreshCw
 } from "lucide-react";
 
 const CODE_SNIPPETS = [
@@ -132,15 +131,8 @@ export default function EpochStudioPage() {
       {/* Top Header */}
       <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-            <Link href="/" className="hover:underline text-slate-500">utils</Link>
-            <span className="text-slate-600">/</span>
-            <span>tools</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-indigo-300">epoch</span>
-          </div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+            <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
               <History className="w-6 h-6" />
             </div>
             <div>
@@ -148,17 +140,17 @@ export default function EpochStudioPage() {
                 Unix Epoch &amp; Timestamp Studio
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Real-time ticking Unix clock, bidirectional timestamp conversions, and cross-language syntax snippets.
+                Convert Unix timestamps to dates and dates to timestamps. Includes examples for common programming languages.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Live Clock Pill */}
+        {/* Live clock */}
         <div className="flex items-center gap-3 self-start sm:self-auto">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-            <Clock className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
-            <span className="font-mono text-indigo-300 font-bold">{currentEpoch}</span>
+            <Clock className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="font-mono text-cyan-200 font-bold">{currentEpoch}</span>
             <button
               onClick={() => setIsTicking(!isTicking)}
               title={isTicking ? "Pause clock" : "Resume clock"}
@@ -181,10 +173,10 @@ export default function EpochStudioPage() {
         {/* Left Column: Bidirectional Converters (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Section 1: Timestamp to Human Date */}
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-400" />
+              <span className="text-xs font-semibold text-slate-300 flex items-center gap-2">
+                <ArrowRightLeft className="w-3.5 h-3.5 text-cyan-400" />
                 Timestamp &rarr; Human Date
               </span>
               <button
@@ -202,10 +194,10 @@ export default function EpochStudioPage() {
                 value={inputEpoch}
                 onChange={(e) => setInputEpoch(e.target.value)}
                 placeholder="Enter Unix timestamp (e.g. 1776118400)..."
-                className="w-full bg-transparent px-2 font-mono text-base sm:text-lg text-indigo-200 focus:outline-none"
+                className="w-full bg-transparent px-2 font-mono text-base sm:text-lg text-cyan-200 focus:outline-none"
               />
               {parsedEpoch && !("error" in parsedEpoch) && (
-                <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-mono text-xs border border-indigo-500/20 whitespace-nowrap mr-2">
+                <span className="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-200 font-mono text-xs border border-cyan-500/20 whitespace-nowrap mr-2">
                   {parsedEpoch.isSeconds ? "Seconds" : "Milliseconds"}
                 </span>
               )}
@@ -258,8 +250,8 @@ export default function EpochStudioPage() {
           </div>
 
           {/* Section 2: Human Date to Timestamp */}
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
+            <span className="text-xs font-semibold text-slate-300 flex items-center gap-2">
               <Calendar className="w-3.5 h-3.5 text-cyan-400" />
               Human Date &rarr; Unix Timestamp
             </span>
@@ -289,7 +281,7 @@ export default function EpochStudioPage() {
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs font-mono">
                   <div>
                     <span className="text-[10px] uppercase text-slate-500 block">Epoch Milliseconds</span>
-                    <span className="text-indigo-300 font-bold text-sm">{humanEpoch.ms}</span>
+                    <span className="text-cyan-200 font-bold text-sm">{humanEpoch.ms}</span>
                   </div>
                   <button
                     onClick={() => copyToClipboard(String(humanEpoch.ms), "h-ms")}
@@ -305,15 +297,15 @@ export default function EpochStudioPage() {
 
         {/* Right Column: Code Snippets (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 glass-panel shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 glass-panel space-y-4">
             <div className="flex items-center gap-2">
-              <Code className="w-4 h-4 text-indigo-400" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider">
-                Language Syntax Snippets
+              <Code className="w-4 h-4 text-cyan-400" />
+              <h2 className="text-sm font-bold text-white">
+                Code examples
               </h2>
             </div>
             <p className="text-xs text-slate-400">
-              Instant copy-paste syntax for getting the current Unix epoch across programming languages.
+              Examples for reading the current Unix timestamp in different languages.
             </p>
 
             <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1">

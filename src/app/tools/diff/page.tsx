@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { GitCompare, Copy, Check, RotateCcw, ArrowRightLeft } from "lucide-react";
+import { GitCompare, ArrowRightLeft } from "lucide-react";
 
 export default function DiffToolPage() {
   const [originalText, setOriginalText] = useState(
@@ -22,8 +22,6 @@ export default function DiffToolPage() {
   return subtotal + tax;
 }`
   );
-
-  const [copied, setCopied] = useState(false);
 
   // Simple line-by-line diff calculation
   const diffLines = useMemo(() => {
@@ -54,11 +52,6 @@ export default function DiffToolPage() {
     <div className="flex-1 flex flex-col p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full gap-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono mb-1">
-            <span>UTILITIES</span>
-            <span>/</span>
-            <span>TEXT & DATA</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
             <GitCompare className="w-7 h-7 text-cyan-400" />
             Diff & Code Compare

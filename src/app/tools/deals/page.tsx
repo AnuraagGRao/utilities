@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { 
   Tag, Search, ExternalLink, RefreshCw, Flame, ShoppingBag, 
-  Gamepad2, Cpu, Percent, AlertCircle, TrendingDown, Clock
+  Gamepad2, Cpu, AlertCircle, TrendingDown
 } from "lucide-react";
 import { DealItem } from "@/types";
 
@@ -52,24 +52,19 @@ export default function DealRadarPage() {
       {/* Title & Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono mb-1">
-            <span>UTILITIES</span>
-            <span>/</span>
-            <span>SHOPPING & DEALS</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
             <Tag className="w-7 h-7 text-cyan-400" />
             Deal Radar
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Real-time discount radar aggregating verified bargains across tech hardware, PC components, and digital gaming.
+            Search current offers on PC hardware, consumer products, and games.
           </p>
         </div>
 
         <button
           onClick={() => fetchDeals()}
           disabled={refreshing}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 shadow-sm transition-all self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition-colors self-start sm:self-auto"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-cyan-400" : ""}`} />
           Refresh Radar
@@ -89,7 +84,7 @@ export default function DealRadarPage() {
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
           <div>
             <span className="text-[11px] text-slate-400">Deep Discounts (&gt;50%)</span>
-            <div className="text-xl font-bold font-mono text-rose-400 mt-0.5">{hotDealsCount} Hot</div>
+            <div className="text-xl font-bold font-mono text-rose-400 mt-0.5">{hotDealsCount}</div>
           </div>
           <Flame className="w-6 h-6 text-rose-400/50" />
         </div>
@@ -97,7 +92,7 @@ export default function DealRadarPage() {
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
           <div>
             <span className="text-[11px] text-slate-400">PC Hardware & Tech</span>
-            <div className="text-xl font-bold font-mono text-violet-400 mt-0.5">{techDealsCount} Items</div>
+            <div className="text-xl font-bold font-mono text-violet-400 mt-0.5">{techDealsCount}</div>
           </div>
           <Cpu className="w-6 h-6 text-violet-400/50" />
         </div>
@@ -105,7 +100,7 @@ export default function DealRadarPage() {
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
           <div>
             <span className="text-[11px] text-slate-400">Gaming & Digital</span>
-            <div className="text-xl font-bold font-mono text-emerald-400 mt-0.5">{gamingDealsCount} Titles</div>
+            <div className="text-xl font-bold font-mono text-emerald-400 mt-0.5">{gamingDealsCount}</div>
           </div>
           <Gamepad2 className="w-6 h-6 text-emerald-400/50" />
         </div>
@@ -116,7 +111,7 @@ export default function DealRadarPage() {
         {/* Category Tabs */}
         <div className="flex items-center gap-1.5 bg-slate-950/60 p-1 rounded-xl border border-slate-800/80 w-full md:w-auto overflow-x-auto">
           {[
-            { id: "all", label: "All Deals", icon: SparklesIcon },
+            { id: "all", label: "All deals", icon: Tag },
             { id: "hardware", label: "PC Hardware", icon: Cpu },
             { id: "gaming", label: "Gaming", icon: Gamepad2 },
             { id: "general", label: "Retail & Consumer", icon: ShoppingBag },
@@ -165,7 +160,7 @@ export default function DealRadarPage() {
       {loading ? (
         <div className="py-24 flex flex-col items-center justify-center text-slate-400">
           <RefreshCw className="w-8 h-8 animate-spin text-cyan-400 mb-3" />
-          <p className="text-sm font-medium">Scouring deal feeds across the internet...</p>
+          <p className="text-sm font-medium">Loading deals...</p>
         </div>
       ) : deals.length === 0 ? (
         <div className="py-24 text-center text-slate-500 text-sm">
@@ -244,13 +239,5 @@ export default function DealRadarPage() {
         </div>
       )}
     </div>
-  );
-}
-
-function SparklesIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
-    </svg>
   );
 }

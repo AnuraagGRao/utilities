@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { KeyRound, Copy, Check, AlertCircle, Shield, Clock, Sparkles } from "lucide-react";
+import { KeyRound, Copy, Check, AlertCircle, Clock } from "lucide-react";
 
 const SAMPLE_JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFudXJhYWcgUmFvIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE5MTYyMzkwMjIsImFkbWluIjp0cnVlLCJlbWFpbCI6ImhlbGxvQGFudXJhYWdncmFvLmNvbSJ9.4flZl0-KjJtXw8l4tV8dD-q5G9v3v-5I5k0J7a6Z2s8";
 
@@ -84,17 +84,12 @@ export default function JwtInspectorPage() {
   return (
     <div className="flex-1 flex flex-col p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full gap-6">
       <div>
-        <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono mb-1">
-          <span>UTILITIES</span>
-          <span>/</span>
-          <span>DEVELOPER</span>
-        </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
           <KeyRound className="w-7 h-7 text-cyan-400" />
           JWT Inspector
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Decode and inspect JSON Web Tokens locally. Verified 100% offline—tokens are never transmitted to any server.
+          Decode the header and payload in your browser. This tool does not verify the token signature.
         </p>
       </div>
 
@@ -106,7 +101,6 @@ export default function JwtInspectorPage() {
             onClick={() => setToken(SAMPLE_JWT)}
             className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
             Load Sample JWT
           </button>
         </div>
@@ -133,7 +127,7 @@ export default function JwtInspectorPage() {
           {/* Header */}
           <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 glass-panel flex flex-col">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-rose-400 uppercase tracking-wider font-mono">
+              <span className="text-xs font-semibold text-slate-300">
                 Algorithm & Header
               </span>
               <button
@@ -152,12 +146,12 @@ export default function JwtInspectorPage() {
           <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 glass-panel flex flex-col">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-violet-400 uppercase tracking-wider font-mono">
+                <span className="text-xs font-semibold text-slate-300">
                   Payload Data
                 </span>
                 {expDate && (
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${isExpired ? "bg-rose-500/15 text-rose-400 border border-rose-500/30" : "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"}`}>
-                    {isExpired ? "Expired" : "Active"}
+                    {isExpired ? "Expired" : "Not expired"}
                   </span>
                 )}
               </div>

@@ -1,10 +1,8 @@
 "use client";
 
 import { useState, useRef, useMemo } from "react";
-import Link from "next/link";
-import { 
-  Camera, Copy, Check, Download, Sparkles, Image, 
-  Layers, Sliders, FileCode, CheckCircle2, RefreshCw
+import {
+  Camera, Copy, Check, Download, FileCode
 } from "lucide-react";
 
 const SAMPLE_CODE = `// Cloudflare Worker Edge Handler
@@ -27,47 +25,41 @@ export default {
 
 const THEMES = [
   {
-    name: "Cyberpunk",
-    id: "cyberpunk",
-    bgClass: "bg-gradient-to-tr from-cyan-600/40 via-violet-600/30 to-fuchsia-600/40",
-    borderClass: "border-cyan-500/30",
+    name: "Cyan",
+    id: "cyan",
+    bgClass: "bg-cyan-950",
   },
   {
-    name: "Deep Space",
-    id: "space",
-    bgClass: "bg-gradient-to-tr from-slate-950 via-indigo-950/80 to-slate-900",
-    borderClass: "border-indigo-500/20",
+    name: "Navy",
+    id: "navy",
+    bgClass: "bg-slate-950",
   },
   {
-    name: "Emerald Aura",
-    id: "emerald",
-    bgClass: "bg-gradient-to-tr from-emerald-600/30 via-teal-700/20 to-slate-950",
-    borderClass: "border-emerald-500/30",
+    name: "Green",
+    id: "green",
+    bgClass: "bg-emerald-950",
   },
   {
-    name: "Sunset Horizon",
-    id: "sunset",
-    bgClass: "bg-gradient-to-tr from-rose-600/30 via-amber-600/20 to-violet-900/40",
-    borderClass: "border-rose-500/30",
+    name: "Rose",
+    id: "rose",
+    bgClass: "bg-rose-950",
   },
   {
-    name: "Minimal Slate",
+    name: "Slate",
     id: "slate",
-    bgClass: "bg-slate-900/90",
-    borderClass: "border-slate-800",
+    bgClass: "bg-slate-900",
   },
   {
     name: "Transparent",
     id: "transparent",
     bgClass: "bg-transparent",
-    borderClass: "border-transparent",
   },
 ];
 
 export default function CodeSnapStudioPage() {
   const [code, setCode] = useState<string>(SAMPLE_CODE);
   const [filename, setFilename] = useState<string>("worker.ts");
-  const [theme, setTheme] = useState<string>("cyberpunk");
+  const [theme, setTheme] = useState<string>("slate");
   const [showLineNumbers, setShowLineNumbers] = useState<boolean>(true);
   const [showWindowControls, setShowWindowControls] = useState<boolean>(true);
   const [padding, setPadding] = useState<"compact" | "normal" | "large">("normal");
@@ -146,15 +138,8 @@ export default function CodeSnapStudioPage() {
       {/* Top Header */}
       <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-            <Link href="/" className="hover:underline text-slate-500">utils</Link>
-            <span className="text-slate-600">/</span>
-            <span>tools</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-pink-300">code-snap</span>
-          </div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400">
+            <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
               <Camera className="w-6 h-6" />
             </div>
             <div>
@@ -162,7 +147,7 @@ export default function CodeSnapStudioPage() {
                 Code Snap &amp; Card Studio
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Generate aesthetic, presentation-grade syntax cards with macOS frames and custom mesh gradients.
+                Paste code, choose a background, and export an SVG image.
               </p>
             </div>
           </div>
@@ -179,7 +164,7 @@ export default function CodeSnapStudioPage() {
           </button>
           <button
             onClick={downloadSvg}
-            className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 hover:from-pink-600 hover:to-violet-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-pink-500/20 transition-all"
+            className="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export SVG</span>
@@ -188,7 +173,7 @@ export default function CodeSnapStudioPage() {
       </div>
 
       {/* Control Ribbon */}
-      <div className="w-full mt-6 p-4 rounded-2xl bg-slate-900/90 border border-slate-800/80 glass-panel shadow-md flex items-center justify-between flex-wrap gap-4">
+      <div className="w-full mt-6 p-4 rounded-2xl bg-slate-900 border border-slate-800 glass-panel flex items-center justify-between flex-wrap gap-4">
         {/* Filename */}
         <div className="flex items-center gap-2">
           <FileCode className="w-4 h-4 text-slate-400" />
@@ -197,7 +182,7 @@ export default function CodeSnapStudioPage() {
             value={filename}
             onChange={(e) => setFilename(e.target.value)}
             placeholder="filename.ts"
-            className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-slate-100 focus:outline-none focus:border-pink-500/60 w-32"
+            className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-slate-100 focus:outline-none focus:border-cyan-500/60 w-32"
           />
         </div>
 
@@ -209,7 +194,7 @@ export default function CodeSnapStudioPage() {
               onClick={() => setTheme(t.id)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                 theme === t.id
-                  ? "bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-sm"
+                  ? "bg-cyan-500/15 text-cyan-200 border border-cyan-500/40"
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -225,7 +210,7 @@ export default function CodeSnapStudioPage() {
               type="checkbox"
               checked={showLineNumbers}
               onChange={(e) => setShowLineNumbers(e.target.checked)}
-              className="rounded bg-slate-800 border-slate-700 text-pink-500 focus:ring-0"
+              className="rounded bg-slate-800 border-slate-700 text-cyan-500 focus:ring-0"
             />
             <span>Line Numbers</span>
           </label>
@@ -235,7 +220,7 @@ export default function CodeSnapStudioPage() {
               type="checkbox"
               checked={showWindowControls}
               onChange={(e) => setShowWindowControls(e.target.checked)}
-              className="rounded bg-slate-800 border-slate-700 text-pink-500 focus:ring-0"
+              className="rounded bg-slate-800 border-slate-700 text-cyan-500 focus:ring-0"
             />
             <span>macOS Controls</span>
           </label>
@@ -247,11 +232,11 @@ export default function CodeSnapStudioPage() {
         {/* The Snapshot Card Preview */}
         <div
           ref={cardRef}
-          className={`w-full rounded-3xl ${currentTheme.bgClass} ${paddingClass} transition-all duration-300 flex items-center justify-center`}
+            className={`w-full rounded-3xl ${currentTheme.bgClass} ${paddingClass} flex items-center justify-center`}
         >
           {/* Inner Terminal Window */}
           <div
-            className={`w-full max-w-3xl rounded-2xl bg-slate-950/95 border border-slate-800/90 shadow-2xl backdrop-blur-2xl overflow-hidden`}
+            className="w-full max-w-3xl rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden"
           >
             {/* Window Header */}
             {showWindowControls && (

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, CornerDownLeft, Sparkles, X } from "lucide-react";
+import { Search, ArrowRight, CornerDownLeft, X } from "lucide-react";
 import { TOOLS } from "@/lib/tools";
 import { ToolItem } from "@/types";
 
@@ -65,9 +65,9 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/75">
       <div 
-        className="w-full max-w-xl bg-slate-900/90 border border-slate-700/60 rounded-2xl shadow-2xl overflow-hidden glass-panel"
+        className="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search header */}
@@ -110,17 +110,9 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className={`p-2 rounded-lg ${isSelected ? "bg-cyan-500/20 text-cyan-300" : "bg-slate-800 text-slate-400"}`}>
-                      <Sparkles className="w-4 h-4" />
-                    </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-sm text-slate-100 truncate">{tool.name}</span>
-                        {tool.badge && (
-                          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                            {tool.badge}
-                          </span>
-                        )}
                         <span className="text-[11px] text-slate-500">· {tool.category}</span>
                       </div>
                       <p className="text-xs text-slate-400 truncate mt-0.5">{tool.description}</p>

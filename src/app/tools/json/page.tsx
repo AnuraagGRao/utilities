@@ -2,9 +2,9 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { 
-  Braces, Copy, Check, Sparkles, AlertCircle, FileText, Download, 
+  Braces, Copy, Check, AlertCircle, FileText, Download,
   Trash2, Search, ChevronRight, ChevronDown, Layers, Hash, Code, 
-  ArrowUpDown, Minimize2, CheckCircle2, FileCode, Clipboard
+  ArrowUpDown, Minimize2, CheckCircle2, FileCode
 } from "lucide-react";
 
 type ViewMode = "tree" | "formatted" | "minified" | "typescript" | "query";
@@ -60,7 +60,6 @@ export default function JsonStudioPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [expandDepth, setExpandDepth] = useState<number>(3);
-  const [errorInfo, setErrorInfo] = useState<{ message: string; line?: number; column?: number } | null>(null);
   const [queryPath, setQueryPath] = useState<string>("$.data.user.email");
 
   // Parse JSON and compute statistics
@@ -160,7 +159,7 @@ export default function JsonStudioPage() {
   const handleFixCommon = () => {
     try {
       // Clean trailing commas, single quotes
-      let fixed = rawInput
+      const fixed = rawInput
         .replace(/,\s*([\]}])/g, "$1") // trailing commas
         .replace(/'/g, '"'); // single quotes to double
       // Attempt parse
@@ -225,17 +224,12 @@ export default function JsonStudioPage() {
       {/* Page Title & Breadcrumb */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono mb-1">
-            <span>UTILITIES</span>
-            <span>/</span>
-            <span>DEVELOPER</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
             <Braces className="w-7 h-7 text-cyan-400" />
             JSON Studio
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Format, inspect, debug, and query JSON payloads with instant tree traversal and deep path extraction.
+            Format, validate, search, and inspect JSON. Generate TypeScript types or look up a data path.
           </p>
         </div>
 
@@ -245,7 +239,6 @@ export default function JsonStudioPage() {
             onClick={() => setRawInput(JSON.stringify(SAMPLE_JSON, null, 2))}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition-all"
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             Sample Data
           </button>
           <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 cursor-pointer transition-all">
@@ -576,12 +569,15 @@ export default function JsonStudioPage() {
                         else if (clean.startsWith("$")) clean = clean.slice(1);
                         else if (clean.startsWith(".")) clean = clean.slice(1);
                         const parts = clean.split(/\.|\[|\]/).filter(Boolean);
-                        let curr: any = parsedJson;
-                        for (const part of parts) {
-                          if (curr == null) break;
-                          curr = curr[part];
-                        }
-                        copyToClipboard(typeof curr === "object" ? JSON.stringify(curr, null, 2) : String(curr), "query-res");
+                         let curr: unknown = parsedJson;
+                         for (const part of parts) {
+                           if (curr == null) break;
+                           curr = (curr as Record<string, unknown>)[part];
+                         }
+                         const output = typeof curr === "object" && curr !== null
+                           ? JSON.stringify(curr, null, 2)
+                           : String(curr);
+                         copyToClipboard(output, "query-res");
                       }}
                       className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs flex items-center gap-1 hover:bg-slate-700"
                     >
@@ -599,16 +595,18 @@ export default function JsonStudioPage() {
                         else if (clean.startsWith("$")) clean = clean.slice(1);
                         else if (clean.startsWith(".")) clean = clean.slice(1);
                         const parts = clean.split(/\.|\[|\]/).filter(Boolean);
-                        let curr: any = parsedJson;
-                        for (const part of parts) {
-                          if (curr === null || curr === undefined) {
-                            return `Property '${part}' not found in payload`;
-                          }
-                          curr = curr[part];
-                        }
-                        return typeof curr === "object" ? JSON.stringify(curr, null, 2) : String(curr);
-                      } catch (err: any) {
-                        return `Error: ${err.message}`;
+                         let curr: unknown = parsedJson;
+                         for (const part of parts) {
+                           if (curr === null || curr === undefined) {
+                             return `Property '${part}' not found in payload`;
+                           }
+                           curr = (curr as Record<string, unknown>)[part];
+                         }
+                         return typeof curr === "object" && curr !== null
+                           ? JSON.stringify(curr, null, 2)
+                           : String(curr);
+                       } catch (err: unknown) {
+                         return `Error: ${err instanceof Error ? err.message : "Unable to evaluate this path"}`;
                       }
                     })()}
                   </pre>
