@@ -11,7 +11,7 @@ export default function JwtInspectorPage() {
   const [currentTime, setCurrentTime] = useState<number | null>(null);
 
   useEffect(() => {
-    setCurrentTime(Date.now());
+    queueMicrotask(() => setCurrentTime(Date.now()));
   }, []);
 
   const { header, payload, signature, isExpired, expDate, error } = useMemo(() => {

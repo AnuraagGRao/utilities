@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Hash, Copy, Check, Key, RefreshCw, Upload, FileText,
   ArrowRightLeft
@@ -174,8 +174,6 @@ export default function HashStudioPage() {
   });
 
   // Base64 state
-  const [base64Encoded, setBase64Encoded] = useState<string>("");
-  const [base64Decoded, setBase64Decoded] = useState<string>("");
   const [urlSafeBase64, setUrlSafeBase64] = useState<boolean>(false);
 
   // HMAC state
@@ -228,23 +226,27 @@ export default function HashStudioPage() {
   }, []);
 
   // Compute Base64
-  useEffect(() => {
+  const { base64Encoded, base64Decoded } = useMemo(() => {
+    let base64EncodedVal = "Encoding error";
+    let base64DecodedVal = "(Input is not valid Base64)";
+
     try {
-      // Encode
       const encoded = btoa(unescape(encodeURIComponent(inputText)));
-      setBase64Encoded(urlSafeBase64 ? encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : encoded);
+      base64EncodedVal = urlSafeBase64
+        ? encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+        : encoded;
     } catch {
-      setBase64Encoded("Encoding error");
+      base64EncodedVal = "Encoding error";
     }
 
     try {
-      // Try decode inputText in case user pasted Base64
       const normalized = inputText.replace(/-/g, "+").replace(/_/g, "/");
-      const decoded = decodeURIComponent(escape(atob(normalized)));
-      setBase64Decoded(decoded);
+      base64DecodedVal = decodeURIComponent(escape(atob(normalized)));
     } catch {
-      setBase64Decoded("(Input is not valid Base64)");
+      base64DecodedVal = "(Input is not valid Base64)";
     }
+
+    return { base64Encoded: base64EncodedVal, base64Decoded: base64DecodedVal };
   }, [inputText, urlSafeBase64]);
 
   // Compute HMAC
@@ -296,11 +298,13 @@ export default function HashStudioPage() {
   }, [uuidCount, uuidNoHyphens, uuidUppercase]);
 
   useEffect(() => {
-    computeHashes(inputText);
+    queueMicrotask(() => {
+      void computeHashes(inputText);
+    });
   }, [inputText, computeHashes]);
 
   useEffect(() => {
-    generateUuids();
+    queueMicrotask(() => generateUuids());
   }, [generateUuids]);
 
   const copyToClipboard = (text: string, key: string) => {

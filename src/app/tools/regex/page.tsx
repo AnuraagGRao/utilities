@@ -173,10 +173,16 @@ export default function RegexPlaygroundPage() {
       return testText;
     }
 
+    type Segment =
+      | { isMatch: false; text: string }
+      | { isMatch: true; text: string; count: number; start: number; end: number };
+
+    const segments: Segment[] = [];
+    let parseFailed = false;
+
     try {
       const rx = new RegExp(pattern, flags.includes("g") ? flags : flags + "g");
       let lastIdx = 0;
-      const parts: React.ReactNode[] = [];
       let m: RegExpExecArray | null;
       let count = 0;
 
@@ -185,21 +191,17 @@ export default function RegexPlaygroundPage() {
         const matchStart = m.index;
         const matchEnd = matchStart + m[0].length;
 
-        // Prefix text
         if (matchStart > lastIdx) {
-          parts.push(testText.slice(lastIdx, matchStart));
+          segments.push({ isMatch: false, text: testText.slice(lastIdx, matchStart) });
         }
 
-        // Highlighted match
-        parts.push(
-          <mark
-            key={`match-${count}`}
-            className="bg-cyan-500/30 text-cyan-200 border-b-2 border-cyan-400 font-mono rounded px-1 py-0.5"
-            title={`Match #${count} [${matchStart}:${matchEnd}]`}
-          >
-            {m[0]}
-          </mark>
-        );
+        segments.push({
+          isMatch: true,
+          text: m[0],
+          count,
+          start: matchStart,
+          end: matchEnd,
+        });
 
         lastIdx = matchEnd;
 
@@ -209,13 +211,27 @@ export default function RegexPlaygroundPage() {
       }
 
       if (lastIdx < testText.length) {
-        parts.push(testText.slice(lastIdx));
+        segments.push({ isMatch: false, text: testText.slice(lastIdx) });
       }
-
-      return parts;
     } catch {
-      return testText;
+      parseFailed = true;
     }
+
+    if (parseFailed) return testText;
+
+    return segments.map((seg, idx) =>
+      seg.isMatch ? (
+        <mark
+          key={`match-${seg.count}`}
+          className="bg-cyan-500/30 text-cyan-200 border-b-2 border-cyan-400 font-mono rounded px-1 py-0.5"
+          title={`Match #${seg.count} [${seg.start}:${seg.end}]`}
+        >
+          {seg.text}
+        </mark>
+      ) : (
+        <span key={`text-${idx}`}>{seg.text}</span>
+      )
+    );
   }, [pattern, flags, testText, matches, error]);
 
   const copyToClipboard = (content: string, type: string) => {

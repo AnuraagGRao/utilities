@@ -33,7 +33,9 @@ export default function DealRadarPage() {
   };
 
   useEffect(() => {
-    fetchDeals(category, searchQuery);
+    queueMicrotask(() => {
+      void fetchDeals(category, searchQuery);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category]);
 

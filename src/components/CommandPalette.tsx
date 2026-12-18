@@ -27,10 +27,6 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   });
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [search]);
-
-  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
 
@@ -77,7 +73,10 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
             type="text"
             autoFocus
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setSelectedIndex(0);
+            }}
             placeholder="Type a tool name, category, or keyword..."
             className="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm focus:outline-none"
           />
